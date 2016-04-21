@@ -47,6 +47,7 @@
         # systemctl start smalo.service     // smalo.service を起動
         # systemctl stop smalo.service      // smalo.service を停止させる
         # systemctl status smalo.service    // smalo.service の状態を確認する
+        # systemctl disable smalo.service   // smalo.service の自動起動を無効にする
 
 * ログの確認
 
