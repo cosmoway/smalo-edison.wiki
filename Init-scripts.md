@@ -1,0 +1,56 @@
+# 起動スクリプト
+
+## /etc/rc.local
+
+* 簡単
+* ただし、停止や再スタートができない（？）
+* 以下のように記述していた
+
+* /etc/rc.local
+
+        #!/bin/sh
+
+        smalo_home=/home/root/smalo-edison/
+
+        rfkill unblock bluetooth
+        hciconfig hci0 up
+        export SLACK_WEBHOOK_URL=[webhook_url]
+        /usr/bin/node /usr/bin/forever -o ${smalo_home}log/stdout.log -e ${smalo_home}log/error.log start --workingDir ${smalo_home} ${smalo_home}app.js
+
+
+## systemd
+
+* こちらを採用
+* 以下のファイルを作成し、有効化すると、スタート/ストップ/再スタートなど簡単に行える。
+* また、標準出力、標準エラー出力の結果をsyslogへ渡せるようにできる。
+* /etc/systemd/system/smalo.service
+
+        [Service]
+        Environment="SLACK_WEBHOOK_URL=[webhook_url]
+        Environment="NODE_CONFIG_DIR=/home/root/smalo-edison/config"
+        #Environment="HOME=/home/root"
+        User=root
+        Group=root
+        ExecStart=/home/root/smalo-edison/scripts/start.sh
+        Restart=always
+        RestartSec=10s
+        StandardOutput=syslog
+        StandardError=syslog
+        SyslogIdentifier=smalo
+
+        [Install]
+        WantedBy=multi-user.target
+
+* systemd 関連コマンド
+
+        # systemctl enable smalo.service    // smalo.service を有効にする
+        # systemctl start smalo.service     // smalo.service を起動
+        # systemctl stop smalo.service      // smalo.service を停止させる
+        # systemctl status smalo.service    // smalo.service の状態を確認する
+
+* ログの確認
+
+        # journalctl -u smalo // smaloのログのみ確認
+        # journalctl -f -u smalo // リアルタイムで確認
+
+
