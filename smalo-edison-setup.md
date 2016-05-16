@@ -36,6 +36,9 @@ smalo-edisonをクローンする。
         git clone https://github.com/cosmoway/smalo-edison.git
 
 * と実行してクローンする。
+smalo-edisonを実行する
+----------
+
 * smalo-edisonのディレクトリに移動
 
         npm install
