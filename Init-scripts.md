@@ -55,3 +55,16 @@
         # journalctl -f -u smalo // リアルタイムで確認
 
 
+
+## Pi Zero へのセットアップメモ
+
+### node.js のインストール
+
+    sudo apt-get remove nodejs npm node
+    cd
+    wget https://nodejs.org/dist/v6.10.3/node-v6.10.3-linux-armv6l.tar.xz
+    cd /usr/local
+    sudo tar Jxf ~/node-v6.10.3-linux-armv6l.tar.xz --strip=1
+    sudo rm CHANGELOG.md LICENSE README.md
+
+### pigpio のインストール
