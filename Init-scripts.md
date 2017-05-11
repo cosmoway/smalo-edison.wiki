@@ -68,3 +68,21 @@
     sudo rm CHANGELOG.md LICENSE README.md
 
 ### pigpio のインストール
+
+    cd
+    wget abyz.co.uk/rpi/pigpio/pigpio.zip
+    unzip pigpio.zip
+    cd PIGPIO/
+    make
+    sudo make install
+
+* `sudo vi /lib/systemd/system/pigpiod.service`
+
+        [Unit]
+        Description=Daemon required to control GPIO pins via pigpio
+        [Service]
+        ExecStart=/usr/bin/pigpiod -l
+        ExecStop=/bin/systemctl kill pigpiod
+        Type=forking
+        [Install]
+        WantedBy=multi-user.target
