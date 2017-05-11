@@ -86,3 +86,41 @@
         Type=forking
         [Install]
         WantedBy=multi-user.target
+
+### smalo-edison 設定
+
+    cd
+    sudo apt-get install git
+    git clone https://github.com/cosmoway/smalo-edison.git
+    cd smalo-edison/
+    git checkout -b pi-zero-w origin/pi-zero-w
+
+
+* sudo vi /etc/systemd/system/smalo.service
+
+        [Service]
+        Environment="NODE_CONFIG_DIR=/home/pi/smalo-edison/config"
+        Environment="DEBUG=smalo*,bleno*"
+        User=root
+        Group=root
+        ExecStart=/home/pi/smalo-edison/scripts/start.sh
+        Restart=always
+        RestartSec=10s
+        StandardOutput=syslog
+        StandardError=syslog
+        SyslogIdentifier=smalo
+        
+        [Install]
+        WantedBy=multi-user.target
+
+* sudo vi config/local.json
+
+        {
+            "door": {
+                "uuid": "4D47F789-C173-4FF8-9CDC-31CE31EA9227",
+                "name": "Edison"
+            },
+            "websocket": {
+                "address": "wss://smalo.cosmoway.net"
+            }
+        }
